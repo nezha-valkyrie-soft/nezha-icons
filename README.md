@@ -4,22 +4,22 @@ Library ikon 3D realistis vektor buatan sendiri: ubin bevel, gradient, gloss, ri
 
 ## React
 ```tsx
-import { NezhaIcon } from '@nezha-icons/react';
+import { NezhaIcon } from '@nezha/icons-react';
 <NezhaIcon name="attendance-check" size={48} />
 ```
 ## Vue
 ```vue
-<script setup>import { NezhaIcon } from '@nezha-icons/vue';</script>
+<script setup>import { NezhaIcon } from '@nezha/icons-vue';</script>
 <template><NezhaIcon name="attendance-check" :size="48" /></template>
 ```
 ## Svelte
 ```svelte
-<script>import { NezhaIcon } from '@nezha-icons/svelte';</script>
+<script>import { NezhaIcon } from '@nezha/icons-svelte';</script>
 <NezhaIcon name="attendance-check" size={48} />
 ```
 ## Core / SVG string
 ```ts
-import { iconSvg, icons } from '@nezha-icons/core';
+import { iconSvg, icons } from '@nezha/icons';
 const svg = iconSvg('attendance-check', 48);
 ```
 ## Android
