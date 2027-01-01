@@ -2,24 +2,31 @@
 
 Library ikon 3D realistis vektor buatan sendiri: ubin bevel, gradient, gloss, rim-light, bayangan kontak, transparan. **272 ikon unik** (glyph dan pasangan warna berbeda semua, terverifikasi tes) dalam kategori absensi, alam, bisnis, kesehatan, keuangan, makanan, media, olahraga, pendidikan, sosial, teknologi, transportasi, ui. Target jangka panjang 1000 ikon.
 
+## Install (npm)
+```bash
+npm install @nezhavalkyriesoft/nezha-icons
+npm install @nezhavalkyriesoft/nezha-icons-react
+npm install @nezhavalkyriesoft/nezha-icons-vue
+npm install @nezhavalkyriesoft/nezha-icons-svelte
+```
 ## React
 ```tsx
-import { NezhaIcon } from '@nezha/icons-react';
+import { NezhaIcon } from '@nezhavalkyriesoft/nezha-icons-react';
 <NezhaIcon name="attendance-check" size={48} />
 ```
 ## Vue
 ```vue
-<script setup>import { NezhaIcon } from '@nezha/icons-vue';</script>
+<script setup>import { NezhaIcon } from '@nezhavalkyriesoft/nezha-icons-vue';</script>
 <template><NezhaIcon name="attendance-check" :size="48" /></template>
 ```
 ## Svelte
 ```svelte
-<script>import { NezhaIcon } from '@nezha/icons-svelte';</script>
+<script>import { NezhaIcon } from '@nezhavalkyriesoft/nezha-icons-svelte';</script>
 <NezhaIcon name="attendance-check" size={48} />
 ```
 ## Core / SVG string
 ```ts
-import { iconSvg, icons } from '@nezha/icons';
+import { iconSvg, icons } from '@nezhavalkyriesoft/nezha-icons';
 const svg = iconSvg('attendance-check', 48);
 ```
 ## Android
