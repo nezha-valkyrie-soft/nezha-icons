@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const pkgs={core:'@nezha/icons',react:'@nezha/icons-react',vue:'@nezha/icons-vue',svelte:'@nezha/icons-svelte'};
+const pkgs={core:'@nezhavalkyriesoft/nezha-icons',react:'@nezhavalkyriesoft/nezha-icons-react',vue:'@nezhavalkyriesoft/nezha-icons-vue',svelte:'@nezhavalkyriesoft/nezha-icons-svelte'};
 for(const [dir,name] of Object.entries(pkgs)){
  const p=`packages/${dir}/package.json`;const j=JSON.parse(fs.readFileSync(p));
  Object.assign(j,{name,description:'NezhaIcons 3D realistic vector icons',keywords:['icons','3d','svg','nezha'],homepage:'https://github.com/nezha-valkyrie-soft/nezha-icons',repository:{type:'git',url:'git+https://github.com/nezha-valkyrie-soft/nezha-icons.git'},publishConfig:{access:'public'},files:['dist','src','README.md','LICENSE'],scripts:{build:'tsc -p tsconfig.json'},devDependencies:{typescript:'^5.7.0'}});
