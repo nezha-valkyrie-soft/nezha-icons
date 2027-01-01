@@ -1,5 +1,5 @@
 {
-  "name": "@nezha-icons/core",
+  "name": "@nezha/icons",
   "version": "0.1.0",
   "type": "module",
   "main": "dist/index.js",
@@ -8,5 +8,33 @@
     ".": "./dist/index.js",
     "./icons.json": "./icons.json"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "description": "NezhaIcons 3D realistic vector icons",
+  "keywords": [
+    "icons",
+    "3d",
+    "svg",
+    "nezha"
+  ],
+  "homepage": "https://github.com/nezha-valkyrie-soft/nezha-icons",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nezha-valkyrie-soft/nezha-icons.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "icons.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
 }
