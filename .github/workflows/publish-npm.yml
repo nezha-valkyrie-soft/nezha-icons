@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
     tags: ["v*"]
+permissions:
+  contents: read
+  id-token: write
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -13,11 +16,19 @@ jobs:
           node-version: 20
           registry-url: https://registry.npmjs.org
       - run: npm install --no-save typescript@5.7 @types/react vue svelte react
-      - run: node tools/test.mjs
+      - run: node tools/prepare-npm.mjs && node tools/test.mjs
       - name: Build and publish all packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          set -e
           for d in core react vue svelte; do
-            (cd packages/$d && ../../node_modules/.bin/tsc -p tsconfig.json && npm publish --access public)
+            name=$(node -p "require('./packages/$d/package.json').name")
+            version=$(node -p "require('./packages/$d/package.json').version")
+            (cd packages/$d && ../../node_modules/.bin/tsc -p tsconfig.json && npm pack --dry-run)
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version already published, skipping"
+            else
+              (cd packages/$d && npm publish --access public --provenance)
+            fi
           done
