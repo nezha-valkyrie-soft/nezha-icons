@@ -1,5 +1,5 @@
 {
-  "name": "@nezha/icons-vue",
+  "name": "@nezhavalkyriesoft/nezha-icons-vue",
   "version": "0.2.0",
   "type": "module",
   "main": "dist/index.js",
