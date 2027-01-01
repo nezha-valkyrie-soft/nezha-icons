@@ -188,7 +188,7 @@ function snippets(ic){
   Vue:`<script setup>\nimport { NezhaIcon } from '@nezhavalkyriesoft/nezha-icons-vue';\n</`+`script>\n\n<template>\n  <NezhaIcon name="${n}" :size="${size}" />\n</template>`,
   Svelte:`<script>\n  import { NezhaIcon } from '@nezhavalkyriesoft/nezha-icons-svelte';\n</`+`script>\n\n<NezhaIcon name="${n}" size={${size}} />`,
   Core:`import { iconSvg } from '@nezhavalkyriesoft/nezha-icons';\n\nconst svg = iconSvg('${n}', ${size});`,
-  HTML:`<img src="https://cdn.jsdelivr.net/npm/@nezhavalkyriesoft/nezha-icons@0.3.0/icons.json" alt="${n}" width="${size}" height="${size}">\n<!-- atau tempel SVG langsung: unduh SVG di bawah, lalu paste isinya -->`,
+  HTML:`<img src="https://cdn.jsdelivr.net/gh/nezha-valkyrie-soft/nezha-icons@main/assets/svg/${n}.svg" alt="${n}" width="${size}" height="${size}">\n<!-- atau tempel SVG langsung: unduh SVG di bawah, lalu paste isinya -->`,
   Angular:`import { Component } from '@angular/core';\nimport { iconSvg } from '@nezhavalkyriesoft/nezha-icons';\n\n@Component({\n  selector: 'app-icon',\n  template: '<span [innerHTML]=\"svg\"></span>'\n})\nexport class IconComponent {\n  svg = iconSvg('${n}', ${size});\n}`,
   Android:`<!-- drawable -->\nR.drawable.${android}\n\n// daftar nama\nNezhaIcons.names`,
   iOS:`import NezhaIcons\n\nlet url = NezhaIcons.svgURL("${n}")`

@@ -1,6 +1,6 @@
 # NezhaIcons
 
-Library ikon 3D realistis vektor buatan sendiri: ubin bevel, gradient, gloss, rim-light, bayangan kontak, transparan. **272 ikon unik** (glyph dan pasangan warna berbeda semua, terverifikasi tes) dalam kategori absensi, alam, bisnis, kesehatan, keuangan, makanan, media, olahraga, pendidikan, sosial, teknologi, transportasi, ui. Target jangka panjang 1000 ikon.
+Library ikon 3D vektor buatan sendiri gaya tile glossy: squircle bevel tebal, gradient vertikal harmonis per kategori, gloss, rim-light, objek utama berwarna detail di plate porcelain (seperti muka jam putih di tile biru), badge semantik kecil, bayangan kontak, transparan. Versi 0.4.0. **272 ikon unik** (glyph dan pasangan warna berbeda semua, terverifikasi tes) dalam kategori absensi, alam, bisnis, kesehatan, keuangan, makanan, media, olahraga, pendidikan, sosial, teknologi, transportasi, ui. Target jangka panjang 1000 ikon.
 
 ## Install (npm)
 ```bash

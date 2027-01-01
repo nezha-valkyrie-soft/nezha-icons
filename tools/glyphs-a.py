@@ -8,9 +8,9 @@ stroke-linecap="round", and stroke-linejoin="round".
 GLYPHS_A = {
     # Attendance: clipboard with a completed check mark.
     "attendance-check": (
-        "M6 5 H18 V21 H6 Z "
-        "M9.5 2.8 H14.5 V6.2 H9.5 Z "
-        "M9.3 14.2 L11.4 16.3 L15.2 11.2"
+        "M11 20.6 A8.6 8.6 0 1 0 11 3.4 A8.6 8.6 0 1 0 11 20.6 Z "
+        "M11 7.6 V12 L14.6 14.2 "
+        "M11 4.6 V6.4 M4.2 12 H6 M17.8 12 H16"
     ),
     # Attendance: wall clock with a hanging knob and hands at four o'clock.
     "attendance-clock": (
