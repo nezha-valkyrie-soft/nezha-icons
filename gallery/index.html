@@ -1,6 +1,251 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NezhaIcons</title><style>body{font-family:Inter,system-ui,sans-serif;margin:0;background:#f6f7f9;color:#111}header{padding:32px;max-width:1200px;margin:auto}input,select{padding:12px 16px;border:1px solid #ddd;border-radius:999px;font-size:16px}main{max-width:1200px;margin:auto;padding:0 32px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:18px;text-align:center;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0001}.name{font-size:12px;margin-top:10px;word-break:break-word}.cat{font-size:11px;color:#777}</style></head><body><header><h1>NezhaIcons</h1><p id="count"></p><p><code>npm install @nezhavalkyriesoft/nezha-icons-react</code></p><input id="q" placeholder="Cari ikon..."> <select id="cat"><option value="">Semua kategori</option></select></header><main id="grid"></main><script>
-let icons=[];const grid=document.getElementById('grid'),q=document.getElementById('q'),cat=document.getElementById('cat');
-function svg(ic){const gid='g'+ic.name.replace(/[^a-z0-9]/g,'');return `<svg width="64" height="64" viewBox="0 0 48 48"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ic.colors[0]}"/><stop offset="1" stop-color="${ic.colors[1]}"/></linearGradient></defs><ellipse cx="24" cy="43" rx="15" ry="3" fill="#000" opacity=".18"/><rect x="4" y="3" width="40" height="40" rx="11" fill="url(#${gid})"/><ellipse cx="24" cy="12" rx="16" ry="7" fill="#fff" opacity=".28"/><g transform="translate(11 11) scale(1.083)" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="${ic.path}"/></g></svg>`}
-function render(){const f=icons.filter(i=>(!cat.value||i.category===cat.value)&&i.name.includes(q.value.toLowerCase()));document.getElementById('count').textContent=f.length+' ikon';grid.innerHTML=f.map(i=>`<div class="card" title="Klik untuk salin nama" onclick="navigator.clipboard.writeText('${i.name}')">${svg(i)}<div class="name">${i.name}</div><div class="cat">${i.category}</div></div>`).join('')}
-fetch('icons.json').then(r=>r.json()).then(d=>{icons=d;[...new Set(d.map(i=>i.category))].forEach(c=>cat.innerHTML+=`<option>${c}</option>`);render()});q.oninput=render;cat.onchange=render;
-</script></body></html>
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NezhaIcons — 272 Ikon 3D untuk React, Vue, Svelte, Android, iOS</title>
+<meta name="description" content="NezhaIcons: 272 ikon 3D vektor unik dalam 13 kategori. Install dari npm @nezhavalkyriesoft/nezha-icons-react, Vue, Svelte, core, Android, iOS.">
+<style>
+:root{--bg:#fff;--surface:#fff;--muted:#f5f5f5;--text:#0a0a0a;--sub:#737373;--border:#e5e5e5;--accent:#0866ff;--code:#0b1b2b;--shadow:0 8px 30px rgba(0,0,0,.08);--radius:16px}
+[data-theme="dark"]{--bg:#0a0a0a;--surface:#171717;--muted:#262626;--text:#fafafa;--sub:#a3a3a3;--border:#262626;--shadow:0 8px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{max-width:1280px;margin:auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px}
+.logo svg{width:32px;height:32px}
+.nav nav{display:flex;gap:22px;color:var(--sub);font-size:14px;font-weight:500}
+.nav nav a:hover{color:var(--text)}
+.nav .sp{flex:1}
+.iconbtn{width:38px;height:38px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;transition:transform .15s,background .15s}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.hero{max-width:1280px;margin:auto;padding:64px 20px 8px;text-align:center}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0 0 16px;font-weight:800}
+.hero h1 .grad{background:linear-gradient(90deg,#0866ff,#9333ea,#ee4f4f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--sub);font-size:clamp(16px,2.4vw,19px);line-height:1.6;max-width:680px;margin:0 auto 28px}
+.install{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.codebar{display:inline-flex;align-items:center;gap:14px;background:var(--code);color:#e6edf3;border-radius:14px;padding:13px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;max-width:100%;overflow-x:auto;white-space:nowrap}
+.codebar>span{overflow-x:auto;scrollbar-width:none}.codebar button{flex:none;background:#ffffff1f;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.codebar button svg{width:14px;height:14px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;color:var(--sub);font-size:13px;margin:18px 0 6px}
+.stats span{border:1px solid var(--border);border-radius:999px;padding:6px 12px;background:var(--surface)}
+.stats b{color:var(--text)}
+.searchwrap{max-width:1280px;margin:auto;padding:26px 20px 0;position:sticky;top:60px;z-index:30;background:var(--bg)}
+.search{display:flex;align-items:center;gap:12px;border:1.5px solid var(--border);border-radius:16px;padding:0 18px;height:58px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+.search svg{width:22px;height:22px;color:var(--sub);flex:none}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--text);font-size:17px;min-width:0}
+.search kbd{border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:2px 7px;font-size:12px;color:var(--sub);font-family:inherit}
+.layout{max-width:1280px;margin:auto;padding:22px 20px 80px;display:grid;grid-template-columns:210px 1fr;gap:32px;align-items:start}
+aside{position:sticky;top:150px}
+aside h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--sub);margin:0 0 10px}
+.cat{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:var(--sub);padding:8px 12px;border-radius:10px;font-size:14px;font-weight:500;text-transform:capitalize;transition:background .15s,color .15s}
+.cat:hover{background:var(--muted);color:var(--text)}
+.cat.active{background:var(--text);color:var(--bg)}
+.cat small{font-size:12px;opacity:.7}
+.count{color:var(--sub);font-size:14px;margin:2px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.card{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:20px 8px 14px;text-align:center;transition:transform .18s,box-shadow .18s,border-color .18s;color:var(--text)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 40%,var(--border))}
+.card:active{transform:scale(.97)}
+.card svg{width:56px;height:56px}
+.card .name{font-size:12.5px;font-weight:600;margin-top:10px;word-break:break-word;line-height:1.35}
+.card .c{font-size:11px;color:var(--sub);text-transform:capitalize;margin-top:2px}
+.empty{grid-column:1/-1;text-align:center;color:var(--sub);padding:64px 0;font-size:15px}
+.platforms{max-width:1280px;margin:auto;padding:10px 20px 70px}
+.platforms h2{font-size:28px;letter-spacing:-.02em;margin:0 0 8px}
+.platforms>p{color:var(--sub);margin:0 0 22px;line-height:1.6}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.pcard{border:1px solid var(--border);border-radius:18px;padding:20px;background:var(--surface)}
+.pcard h3{margin:0 0 6px;font-size:16px}
+.pcard p{color:var(--sub);font-size:13.5px;line-height:1.55;margin:0 0 14px}
+.pcard code{display:block;background:var(--muted);border-radius:10px;padding:11px 12px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;overflow-x:auto;white-space:nowrap}
+footer{border-top:1px solid var(--border);color:var(--sub);font-size:13.5px}
+footer div{max-width:1280px;margin:auto;padding:26px 20px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.scrim.open{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;height:100dvh;width:min(400px,100vw);background:var(--surface);z-index:60;transform:translateX(105%);transition:transform .32s cubic-bezier(.32,.72,0,1);overflow-y:auto;padding:22px;box-shadow:var(--shadow)}
+.panel.open{transform:none}
+.panel .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.panel h2{margin:0;font-size:22px;letter-spacing:-.02em;word-break:break-word}
+.panel .sub{color:var(--sub);font-size:13px;text-transform:capitalize;margin-top:4px}
+.preview{margin:22px 0;border:1px solid var(--border);border-radius:20px;background:radial-gradient(circle at 50% 38%,var(--muted),var(--surface) 72%);display:grid;place-items:center;padding:34px 0 26px}
+.preview svg{transition:width .15s,height .15s}
+.sizes{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.sizes button{border:1px solid var(--border);background:var(--surface);color:var(--sub);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.sizes button.active{background:var(--text);color:var(--bg)}
+.panel h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--sub);margin:24px 0 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:1px solid var(--border);background:var(--surface);color:var(--sub);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
+.tabs button.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.snippet{position:relative;background:var(--code);color:#e6edf3;border-radius:14px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;white-space:pre}
+.snippet button{position:absolute;top:10px;right:10px;background:#ffffff1f;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.actions .btn{justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#0b1b2b;color:#fff;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){
+ .nav nav{display:none}.hero{padding-top:42px}
+ .layout{grid-template-columns:1fr;gap:16px}
+ aside{position:static;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+ aside h3{display:none}
+ .cat{width:auto;flex:none;border:1px solid var(--border);border-radius:999px;padding:8px 14px}
+ .cat small{display:none}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+ .panel{top:auto;bottom:0;right:0;width:100vw;height:min(86dvh,760px);border-radius:24px 24px 0 0;transform:translateY(105%)}
+ .panel.open{transform:none}
+ .search kbd{display:none}
+ .nav{gap:12px;padding:0 14px}.nav .btn{white-space:nowrap;padding:8px 14px;font-size:13px}.logo{font-size:16px}
+ .codebar{width:100%;justify-content:space-between;font-size:12px;padding:12px}
+ .hero{padding-left:16px;padding-right:16px}.searchwrap,.layout,.platforms{padding-left:16px;padding-right:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+ <a class="logo" href="#"><span id="logoIcon"></span>NezhaIcons</a>
+ <nav><a href="#ikon">Ikon</a><a href="#platform">Platform</a><a href="https://www.npmjs.com/org/nezhavalkyriesoft" target="_blank" rel="noopener">npm</a><a href="https://github.com/nezha-valkyrie-soft/nezha-icons" target="_blank" rel="noopener">GitHub</a></nav>
+ <span class="sp"></span>
+ <button class="iconbtn" id="themeBtn" aria-label="Ganti tema"></button>
+ <a class="btn primary" href="#ikon">Jelajahi ikon</a>
+</div></header>
+
+<section class="hero">
+ <h1>Ikon 3D yang <span class="grad">hidup</span>,<br>siap dipakai di mana saja.</h1>
+ <p>272 ikon 3D vektor buatan sendiri gaya tile glossy — squircle bevel tebal, gradient harmonis per kategori, gloss, glyph porcelain, badge semantik — dalam 13 kategori, untuk React, Vue, Svelte, Android, dan iOS.</p>
+ <div class="install">
+  <span class="codebar"><span>npm install @nezhavalkyriesoft/nezha-icons-react</span><button data-copy="npm install @nezhavalkyriesoft/nezha-icons-react">Salin</button></span>
+ </div>
+ <div class="stats"><span><b>272</b> ikon unik</span><span><b>13</b> kategori</span><span><b>6</b> platform</span><span>Versi <b>0.3.0</b></span><span>Lisensi <b>MIT</b></span></div>
+</section>
+
+<div class="searchwrap" id="ikon">
+ <label class="search"><span id="searchIcon"></span><input id="q" type="search" placeholder="Cari 272 ikon… misalnya absensi, dompet, pesawat" autocomplete="off"><kbd>/</kbd></label>
+</div>
+
+<div class="layout">
+ <aside id="cats"><h3>Kategori</h3></aside>
+ <main><p class="count" id="count">Memuat ikon…</p><div class="grid" id="grid"></div></main>
+</div>
+
+<section class="platforms" id="platform">
+ <h2>Satu nama ikon, semua platform</h2>
+ <p>Nama yang sama dipakai di web, Android, dan iOS. Klik ikon di atas untuk menyalin kode siap tempel.</p>
+ <div class="pgrid" id="pgrid"></div>
+</section>
+
+<footer><div><span>NezhaIcons © Nezha Valkyrie Soft — MIT</span><span><a href="https://www.npmjs.com/org/nezhavalkyriesoft" target="_blank" rel="noopener">npm @nezhavalkyriesoft</a> · <a href="https://github.com/nezha-valkyrie-soft/nezha-icons" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true"></aside>
+<div class="toast" id="toast">Tersalin</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const ui=(p,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+$('#searchIcon').innerHTML=ui('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5.5-1.5L21 21',22);
+const moon='M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z',sun='M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-14v2m0 14v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M3 12h2m14 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4';
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('nezha-theme',t);$('#themeBtn').innerHTML=ui(t==='dark'?sun:moon)}
+setTheme(localStorage.getItem('nezha-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+const BADGE_PATH={check:'m5 12.5 4.5 4.5L19 7',x:'M7 7l10 10M17 7L7 17',clock:'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-11v3l2.5 1.5'};
+function badgeSvg(ic){const b=ic.badge;if(!b)return '';const inner=b.type==='dot'?'<circle cx="36.5" cy="36.5" r="2.6" fill="#fff"/>':`<g transform="translate(31.4 31.4) scale(.425)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${BADGE_PATH[b.type]}"/></g>`;return `<circle cx="36.5" cy="36.5" r="7" fill="${b.color}" stroke="#fff" stroke-width="2.2"/><ellipse cx="34" cy="32.6" rx="3.4" ry="1.7" fill="#fff" opacity=".45" transform="rotate(-18 34 32.6)"/>${inner}`}
+function iconSvg(ic,size=56,uid=''){
+ const gid='g'+uid+ic.name.replace(/[^a-z0-9]/g,'');const[top,mid,deep]=ic.colors;
+ return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" role="img" aria-label="${ic.name}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".52" stop-color="${mid}"/><stop offset="1" stop-color="${deep}"/></linearGradient><clipPath id="${gid}c"><rect x="4" y="3" width="40" height="40" rx="12.5"/></clipPath></defs><ellipse cx="24" cy="44.6" rx="14.5" ry="2.7" fill="#0b1b2b" opacity=".16"/><ellipse cx="24" cy="44.2" rx="11" ry="2" fill="#0b1b2b" opacity=".14"/><rect x="4" y="5.6" width="40" height="40" rx="12.5" fill="${deep}"/><rect x="4" y="5.6" width="40" height="40" rx="12.5" fill="#000" opacity=".28"/><rect x="4" y="3" width="40" height="40" rx="12.5" fill="url(#${gid})"/><g clip-path="url(#${gid}c)"><ellipse cx="16.5" cy="8.6" rx="13.5" ry="6.2" fill="#fff" opacity=".34" transform="rotate(-16 16.5 8.6)"/><ellipse cx="13.5" cy="7.2" rx="6.4" ry="2.7" fill="#fff" opacity=".5" transform="rotate(-16 13.5 7.2)"/><polygon points="30,3 44,3 30,43 18,43" fill="#fff" opacity=".07"/><rect x="4" y="34" width="40" height="9" fill="#000" opacity=".10"/></g><rect x="4.7" y="3.7" width="38.6" height="38.6" rx="11.8" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.3"/><path d="M10 4.2h28" stroke="#fff" stroke-opacity=".65" stroke-width="1.6" stroke-linecap="round"/><g transform="translate(10.2 10.2) scale(1.15)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${ic.path}" transform="translate(0 1.05)" stroke="#06203f" stroke-opacity=".38" stroke-width="3.2"/><path d="${ic.path}" fill="#ffffff" fill-opacity=".20" stroke="#ffffff" stroke-width="2.55"/></g>${badgeSvg(ic)}</svg>`;
+}
+const labelCat=c=>c==='ui'?'UI':c[0].toUpperCase()+c.slice(1);
+let icons=[],activeCat='',current=null,tab='React',size=96;
+const grid=$('#grid'),q=$('#q'),panel=$('#panel'),scrim=$('#scrim');
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+async function copyText(text,msg='Tersalin'){try{await navigator.clipboard.writeText(text);toast(msg)}catch(e){toast('Gagal menyalin')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copyText(b.dataset.copy)});
+
+function renderCats(){
+ const counts={};icons.forEach(i=>counts[i.category]=(counts[i.category]||0)+1);
+ $('#cats').innerHTML='<h3>Kategori</h3>'+[['','Semua ikon',icons.length],...Object.entries(counts).sort().map(([c,n])=>[c,labelCat(c),n])]
+  .map(([v,label,n])=>`<button class="cat ${activeCat===v?'active':''}" data-cat="${v}"><span>${label}</span><small>${n}</small></button>`).join('');
+ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderCats();render()});
+}
+function render(){
+ const term=q.value.trim().toLowerCase();
+ const f=icons.filter(i=>(!activeCat||i.category===activeCat)&&(!term||i.name.includes(term)||i.category.includes(term)));
+ $('#count').textContent=f.length+' dari '+icons.length+' ikon'+(activeCat?' · '+labelCat(activeCat):'')+(term?' · “'+term+'”':'');
+ grid.innerHTML=f.length?f.map((i,idx)=>`<button class="card" data-name="${i.name}">${iconSvg(i,56,idx)}<div class="name">${i.name}</div><div class="c">${labelCat(i.category)}</div></button>`).join('')
+  :'<div class="empty">Tidak ada ikon yang cocok. Coba kata lain.</div>';
+ grid.querySelectorAll('[data-name]').forEach(c=>c.onclick=()=>openPanel(icons.find(i=>i.name===c.dataset.name)));
+}
+function snippets(ic){
+ const n=ic.name,android='ic_nezha_'+n.replace(/-/g,'_');
+ return {
+  React:`import { NezhaIcon } from '@nezhavalkyriesoft/nezha-icons-react';\n\n<NezhaIcon name="${n}" size={${size}} />`,
+  Vue:`<script setup>\nimport { NezhaIcon } from '@nezhavalkyriesoft/nezha-icons-vue';\n</`+`script>\n\n<template>\n  <NezhaIcon name="${n}" :size="${size}" />\n</template>`,
+  Svelte:`<script>\n  import { NezhaIcon } from '@nezhavalkyriesoft/nezha-icons-svelte';\n</`+`script>\n\n<NezhaIcon name="${n}" size={${size}} />`,
+  Core:`import { iconSvg } from '@nezhavalkyriesoft/nezha-icons';\n\nconst svg = iconSvg('${n}', ${size});`,
+  HTML:`<img src="https://cdn.jsdelivr.net/gh/nezha-valkyrie-soft/nezha-icons@main/assets/svg/${n}.svg" alt="${n}" width="${size}" height="${size}">\n<!-- atau tempel SVG langsung: unduh SVG di bawah, lalu paste isinya -->`,
+  Angular:`import { Component } from '@angular/core';\nimport { iconSvg } from '@nezhavalkyriesoft/nezha-icons';\n\n@Component({\n  selector: 'app-icon',\n  template: '<span [innerHTML]=\"svg\"></span>'\n})\nexport class IconComponent {\n  svg = iconSvg('${n}', ${size});\n}`,
+  Android:`<!-- drawable -->\nR.drawable.${android}\n\n// daftar nama\nNezhaIcons.names`,
+  iOS:`import NezhaIcons\n\nlet url = NezhaIcons.svgURL("${n}")`
+ };
+}
+function openPanel(ic){
+ current=ic;
+ const sn=snippets(ic);
+ panel.innerHTML=`
+  <div class="top"><div><h2>${ic.name}</h2><div class="sub">${labelCat(ic.category)} · NezhaIcons 0.3.0</div></div>
+  <button class="iconbtn" id="closeBtn" aria-label="Tutup">${ui('M6 6l12 12M18 6 6 18')}</button></div>
+  <div class="preview"><div id="previewIcon">${iconSvg(ic,size,'p')}</div>
+   <div class="sizes">${[24,32,48,64,96].map(s=>`<button data-size="${s}" class="${s===size?'active':''}">${s}px</button>`).join('')}</div></div>
+  <h4>Kode siap tempel</h4>
+  <div class="tabs">${Object.keys(sn).map(t=>`<button data-tab="${t}" class="${t===tab?'active':''}">${t}</button>`).join('')}</div>
+  <div class="snippet"><button id="copyCode">Salin</button>${sn[tab].replace(/</g,'&lt;')}</div>
+  <div class="actions">
+   <button class="btn" id="copyName">Salin nama</button>
+   <button class="btn primary" id="downloadSvg">Unduh SVG</button>
+  </div>
+  <h4>Install</h4>
+  <div class="snippet"><button data-copy="npm install @nezhavalkyriesoft/nezha-icons${['core','html','angular'].includes(tab.toLowerCase())?'':'-'+tab.toLowerCase()}">Salin</button>npm install @nezhavalkyriesoft/nezha-icons${['Core','HTML','Angular'].includes(tab)?'':'-'+tab.toLowerCase()}</div>`;
+ panel.classList.add('open');scrim.classList.add('open');panel.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+ $('#closeBtn').onclick=closePanel;
+ panel.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=+b.dataset.size;openPanel(ic)});
+ panel.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;openPanel(ic)});
+ $('#copyCode').onclick=()=>copyText(snippets(ic)[tab],'Kode tersalin');
+ $('#copyName').onclick=()=>copyText(ic.name,'Nama ikon tersalin');
+ $('#downloadSvg').onclick=()=>{
+  const blob=new Blob([iconSvg(ic,size,'d')],{type:'image/svg+xml'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ic.name+'.svg';a.click();URL.revokeObjectURL(a.href);toast('SVG diunduh');
+ };
+}
+function closePanel(){panel.classList.remove('open');scrim.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+scrim.onclick=closePanel;
+addEventListener('keydown',e=>{
+ if(e.key==='Escape')closePanel();
+ if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}
+});
+q.oninput=render;
+
+const platforms=[
+ ['React','npm install @nezhavalkyriesoft/nezha-icons-react','<NezhaIcon name="attendance-check" size={48} />'],
+ ['Vue','npm install @nezhavalkyriesoft/nezha-icons-vue','<NezhaIcon name="attendance-check" :size="48" />'],
+ ['Svelte','npm install @nezhavalkyriesoft/nezha-icons-svelte','<NezhaIcon name="attendance-check" size={48} />'],
+ ['Core / SVG','npm install @nezhavalkyriesoft/nezha-icons',"iconSvg('attendance-check', 48)"],
+ ['Android','Vector drawable + NezhaIcons.names','R.drawable.ic_nezha_attendance_check'],
+ ['iOS','Swift Package NezhaIcons','NezhaIcons.svgURL("attendance-check")']
+];
+$('#pgrid').innerHTML=platforms.map(([t,d,c])=>`<div class="pcard"><h3>${t}</h3><p>${d}</p><code>${c.replace(/</g,'&lt;')}</code></div>`).join('');
+
+fetch('icons.json').then(r=>r.json()).then(d=>{
+ icons=d;
+ $('#logoIcon').innerHTML=iconSvg(d.find(i=>i.name==='attendance-check')||d[0],32,'logo');
+ renderCats();render();
+}).catch(()=>{$('#count').textContent='Gagal memuat daftar ikon.'});
+</script>
+</body>
+</html>
