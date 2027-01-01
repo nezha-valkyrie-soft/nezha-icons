@@ -1,0 +1,34 @@
+# NezhaIcons
+
+Library ikon 3D realistis vektor buatan sendiri: ubin bevel, gradient, gloss, rim-light, bayangan kontak, transparan. Gelombang pertama **272 ikon** dalam kategori absensi, alam, bisnis, kesehatan, keuangan, makanan, media, olahraga, pendidikan, sosial, teknologi, transportasi, ui. Target jangka panjang 1000 ikon.
+
+## React
+```tsx
+import { NezhaIcon } from '@nezha/icons-react';
+<NezhaIcon name="attendance-check" size={48} />
+```
+## Vue
+```vue
+<script setup>import { NezhaIcon } from '@nezha/icons-vue';</script>
+<template><NezhaIcon name="attendance-check" :size="48" /></template>
+```
+## Svelte
+```svelte
+<script>import { NezhaIcon } from '@nezha/icons-svelte';</script>
+<NezhaIcon name="attendance-check" size={48} />
+```
+## Core / SVG string
+```ts
+import { iconSvg, icons } from '@nezha/icons';
+const svg = iconSvg('attendance-check', 48);
+```
+## Android
+Vector drawable `R.drawable.ic_nezha_attendance_check`, daftar nama di `NezhaIcons.names`.
+## iOS
+Swift Package `NezhaIcons`, `NezhaIcons.svgURL("attendance-check")`.
+
+## Galeri
+`npm run gallery` lalu buka http://localhost:4173
+
+## Lisensi
+MIT. Ikon adalah karya vektor original Nezha Valkyrie Soft.
