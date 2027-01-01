@@ -1,4 +1,4 @@
-import React from 'react';import {icons,NezhaIconName} from './icons';
+import React from 'react';import {icons,NezhaIconName} from './icons.js';
 export type {NezhaIconName};export {icons};
 export function NezhaIcon({name,size=48,...props}:{name:NezhaIconName;size?:number}&React.SVGProps<SVGSVGElement>){
  const ic=icons.find(i=>i.name===name)!;const gid='nz'+name.replace(/[^a-z0-9]/g,'');

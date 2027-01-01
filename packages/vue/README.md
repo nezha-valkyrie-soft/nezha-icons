@@ -1,6 +1,6 @@
 # NezhaIcons
 
-Library ikon 3D realistis vektor buatan sendiri: ubin bevel, gradient, gloss, rim-light, bayangan kontak, transparan. Gelombang pertama **272 ikon** dalam kategori absensi, alam, bisnis, kesehatan, keuangan, makanan, media, olahraga, pendidikan, sosial, teknologi, transportasi, ui. Target jangka panjang 1000 ikon.
+Library ikon 3D realistis vektor buatan sendiri: ubin bevel, gradient, gloss, rim-light, bayangan kontak, transparan. **272 ikon unik** (glyph dan pasangan warna berbeda semua, terverifikasi tes) dalam kategori absensi, alam, bisnis, kesehatan, keuangan, makanan, media, olahraga, pendidikan, sosial, teknologi, transportasi, ui. Target jangka panjang 1000 ikon.
 
 ## React
 ```tsx
